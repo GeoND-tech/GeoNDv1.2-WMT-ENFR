@@ -2,6 +2,12 @@
 
 This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance with significantly fewer parameters (30%) by replacing the entire feed-forward component of a transformer with a single paraboloid neuron layer.
 
+|   Model           |  Parameters | Validation BLEU | Test BLEU |
+| ----------------- |  -------- | -------- | -------- | 
+| ```Transformer```, baseline       | 60 Million | 30.81 | 35.19 |
+| ```Transformer```, paraboloid feed forward        |  40 million |  |  | 
+
+
 # Using paraboloid neurons to train the original Transformer model on WMT-ENFR with PyTorch
 
 Paraboloid neuron demonstration of the [GeoND Library](https://geond.tech) for [PyTorch](http://pytorch.org/) on the WMT-ENFR dataset. If you are interested in trying out the library on your own datasets, please refer to the ["How to use"](https://geond.tech/docs/v1.2/howtouse.html#) section of the documentation. This repository uses Version 1.2 of the GeoND Library. You can find download instructions for the free versions of the library here: [https://geond.tech/download/](https://geond.tech/download/). Adapted from [https://github.com/Euswbnix/Machine_translation](https://github.com/Euswbnix/Machine_translation).
