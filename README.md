@@ -2,6 +2,37 @@
 
 This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance with significantly fewer parameters (30%) by replacing the entire feed-forward component of a transformer with a single paraboloid neuron layer.
 
+# Using paraboloid neurons to train the original Transformer model on WMT-ENFR with PyTorch
+
+Paraboloid neuron demonstration of the [GeoND Library](https://geond.tech) for [PyTorch](http://pytorch.org/) on the WMT-ENFR dataset. If you are interested in trying out the library on your own datasets, please refer to the ["How to use"](https://geond.tech/docs/v1.2/howtouse.html#) section of the documentation. This repository uses Version 1.2 of the GeoND Library. You can find download instructions for the free versions of the library here: [https://geond.tech/download/](https://geond.tech/download/). Adapted from [https://github.com/Euswbnix/Machine_translation](https://github.com/Euswbnix/Machine_translation).
+
+## Paraboloid neurons
+
+A paraboloid neuron is a second degree neuron that only involves twice as many parameters as a linear neuron. This is achieved by using the definition of a paraboloid as the locus of points that are equidistant from a directrix hyperplane and a focal point. The decision boundary of a linear neuron is **w**<sup>T</sup>**x**=0 (**w** is the weight vector and **x** is the input point), whereas for a paraboloid neuron is (**h**<sup>T</sup>**x**)<sup>2</sup> - ||**x**-**p**||<sub>2</sub><sup>2</sup>=0 (**h** is the directrix and **p** is the focus). These are illustrated below:
+
+![Decision boundaries](./decisionboundaries.png)
+
+The math equations behind them with the corresponding linear neuron equations are summarized below:
+
+![Paraboloid neuron cheat sheet](./PNCS.png)
+
+## Requirements
+- Linux only.
+- Python 3.9+, use of a virtual environment recommended.
+- Install the rest of the requirements by running:
+```
+pip install -r requirements.txt
+```
+- (Optional) Download the pre-trained models by running:
+```
+wget -i models.txt -P models
+```
+
+## IMPORTANT
+Including any layer with paraboloid neurons requires a specialized optimizer. As of version 1.1, the GeoND Library includes an adaptation of Adam and AdamW and as of version 1.2 some previous issues have been fixed. In order to properly train a network that includes paraboloid neurons with Adam(W), we need to define:
+```
+optimizer = gpt.GeoNDAdamW(model.parameters(), lr=learning_rate, betas=(0.9, 0.999, 0.9999))
+```
 
 
 ### 1. Download WMT14 en-fr data
