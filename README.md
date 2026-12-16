@@ -4,8 +4,8 @@ This repository is meant as a proof of concept for how paraboloid neurons can be
 
 |   Model           |  Parameters | Validation BLEU | Test BLEU |
 | ----------------- |  -------- | -------- | -------- | 
-| ```Transformer```, baseline       | 60 Million | 30.81 | 35.19 |
-| ```Transformer```, paraboloid feed forward        |  40 million |  |  | 
+| ```Transformer```, baseline       | 60,524,544 | 30.81 | 35.19 |
+| ```Transformer```, paraboloid feed forward        |  41,631,744 |  |  | 
 
 
 # Using paraboloid neurons to train the original Transformer model on WMT-ENFR with PyTorch
