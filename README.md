@@ -1,11 +1,11 @@
 ### Overview
 
-This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance with significantly fewer parameters (30%) by replacing the entire feed-forward component of a transformer with a single paraboloid neuron layer.
+This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance with significantly fewer parameters (31%) by replacing the entire feed-forward component of a transformer with a single paraboloid neuron layer.
 
 |   Model           |  Parameters | Validation BLEU | Test BLEU |
 | ----------------- |  -------- | -------- | -------- | 
 | ```Transformer```, baseline       | 60,524,544 | 30.81 | 35.19 |
-| ```Transformer```, paraboloid feed forward        |  41,631,744 |  |  | 
+| ```Transformer```, paraboloid feed forward        |  41,631,744 | 29.06 | 32.91 | 
 
 
 # Using paraboloid neurons to train the original Transformer model on WMT-ENFR with PyTorch
@@ -31,7 +31,7 @@ pip install -r requirements.txt
 ```
 - (Optional) Download the pre-trained models by running:
 ```
-wget -i models.txt -P models
+wget -i models.txt
 ```
 
 ## IMPORTANT
@@ -46,6 +46,7 @@ Including any layer with paraboloid neurons requires a specialized optimizer. As
 
 ```
 
+## Preliminaries
 
 ### 1. Download WMT14 en-fr data
 ```bash
@@ -76,8 +77,11 @@ Produces `data/spm_enfr.model` and `data/spm_enfr.vocab` (shared en-fr BPE,
 still 0.9995 for historical reasons). The en-fr v1.1 run uses full coverage
 to keep rare accented French characters in-vocabulary.
 
+## Pre-trained models evaluation
 
 
+
+## Train from scratch
 
 
 ### 4. Train the model
