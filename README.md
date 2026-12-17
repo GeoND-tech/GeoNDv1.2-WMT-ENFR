@@ -79,39 +79,23 @@ to keep rare accented French characters in-vocabulary.
 
 ## Pre-trained models evaluation
 
+### Baseline
 
-
-## Train from scratch
-
-
-### 4. Train the model
 ```bash
-# Transformer Base on en-fr (~60M params, ~2 hours on RTX 5090)
-python train.py --config configs/base_en_fr.yaml
+python eval_bleu.py \
+    --ckpt baseline.pt \
+    --config configs/baseline.yaml \
+    --src data/test.en --ref data/test.fr
 ```
 
-**Graceful interrupt:** Press `Ctrl+C` once to save a checkpoint and exit cleanly. Press twice to force-quit without saving.
+### Paraboloid feed forward
 
-**Resume from checkpoint:**
 ```bash
-python train.py --config configs/base_en_fr.yaml \
-    --resume checkpoints/base_enfr/interrupted_step_12345.pt
+python pbeval_bleu.py \
+    --ckpt paraboloidff.pt \
+    --config configs/paraboloidff.yaml \
+    --src data/test.en --ref data/test.fr
 ```
-
-**Monitor with TensorBoard:**
-```bash
-tensorboard --logdir checkpoints/base_enfr/logs
-```
-
-### 6. Evaluate BLEU on a test set
-```bash
-python scripts/eval_bleu.py \
-    --ckpt checkpoints/base_enfr/averaged.pt \
-    --config configs/base_en_fr.yaml \
-    --src data/test.en --ref data/test.fr \
-    --out outputs/test.averaged.fr
-```
-
 
 ## References
 - Original repository: [https://github.com/Euswbnix/Machine_translation](https://github.com/Euswbnix/Machine_translation)
