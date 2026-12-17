@@ -29,7 +29,7 @@ The math equations behind them with the corresponding linear neuron equations ar
 ```
 pip install -r requirements.txt
 ```
-- (Optional) Download the pre-trained models by running:
+- Download the pre-trained models by running:
 ```
 wget -i models.txt
 ```
