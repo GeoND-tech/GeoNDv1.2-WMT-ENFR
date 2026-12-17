@@ -1,0 +1,2 @@
+geond.tech/models/v1.2/WMT/baseline.pt
+geond.tech/models/v1.2/WMT/paraboloidff.pt
