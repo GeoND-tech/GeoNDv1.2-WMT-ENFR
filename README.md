@@ -1,6 +1,6 @@
 ### Overview
 
-This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance (by about 2 BLEU units) with significantly fewer parameters (31%) by replacing the entire feed-forward component of the transformers (not the attention component) with a single paraboloid neuron layer.
+This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance (by about 2 BLEU units) with significantly fewer parameters (31%) by replacing the entire feed-forward component of the transformers (not the attention component) with a single paraboloid neuron layer. Note that changed the batch size from 24576 to 4096 and the accumulate steps parameter from 4 to 24 from the [original repository](https://github.com/Euswbnix/Machine_translation).
 
 |   Model           |  Parameters | Validation BLEU | Test BLEU |
 | ----------------- |  -------- | -------- | -------- | 
