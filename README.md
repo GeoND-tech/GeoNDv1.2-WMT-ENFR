@@ -1,6 +1,6 @@
 ### Overview
 
-This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance with significantly fewer parameters (31%) by replacing the entire feed-forward component of a transformer with a single paraboloid neuron layer.
+This repository is meant as a proof of concept for how paraboloid neurons can be used to achieve slightly worse translation performance (by about 2 BLEU units) with significantly fewer parameters (31%) by replacing the entire feed-forward component of the transformers (not the attention component) with a single paraboloid neuron layer.
 
 |   Model           |  Parameters | Validation BLEU | Test BLEU |
 | ----------------- |  -------- | -------- | -------- | 
@@ -48,7 +48,7 @@ Including any layer with paraboloid neurons requires a specialized optimizer. As
 
 ## Preliminaries
 
-### 1. Download WMT14 en-fr data
+### 1. Download WMT-ENFR data
 ```bash
 # Full corpus is ~40M pairs. 10M is plenty for Base; drop the cap for a full run.
 python scripts/download_wmt_enfr.py --output-dir data --max-train-samples 10000000
@@ -70,8 +70,7 @@ python scripts/train_tokenizer.py \
     --vocab-size 32000
 ```
 Produces `data/spm_enfr.model` and `data/spm_enfr.vocab` (shared en-fr BPE,
-32K vocab). Both sides share Latin script so shared BPE is well-behaved
-(unlike zh-en).
+32K vocab).
 
 **Recommended**: pass `--character-coverage 1.0` (the script's default is
 still 0.9995 for historical reasons). The en-fr v1.1 run uses full coverage
